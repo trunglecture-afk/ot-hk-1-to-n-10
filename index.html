@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập cuối HK1 – Toán 10</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e0d6;
+  --pri:#1f5eff; --pri-soft:#e8eeff; --ok:#12805c; --ok-soft:#e3f5ec;
+  --bad:#c2332b; --bad-soft:#fdeceb; --warn:#b26b00; --warn-soft:#fff4e0;
+  --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+button{font:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:20;background:#13203a;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top .brand{font-weight:700;font-size:17px;margin-right:auto}
+header.top .brand small{display:block;font-weight:400;font-size:12px;opacity:.7}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+nav.tabs button.on{background:#fff;color:#13203a;border-color:#fff;font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:#ffcf4a;color:#13203a;border-radius:10px;padding:6px 12px;font-size:18px;display:none}
+.timer.low{background:#ff6b5e;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 80px}
+h1{font-size:26px;margin:4px 0 6px}
+h2{font-size:21px;margin:26px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.exam-card h3{margin-top:0}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--pri);color:#fff}
+.btn.ghost{background:var(--pri-soft);color:var(--pri)}
+.btn.red{background:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 10px;background:var(--pri-soft);color:var(--pri);font-weight:700}
+table.struct{border-collapse:collapse;width:100%;font-size:14px}
+table.struct td,table.struct th{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.struct th{background:#faf8f3}
+/* knowledge */
+.k-toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.k-toc a{font-size:13px;text-decoration:none;background:#fff;border:1px solid var(--line);color:var(--ink);padding:5px 11px;border-radius:999px}
+.k-sec{scroll-margin-top:80px}
+.k-sec h2{display:flex;align-items:center;gap:10px}
+.k-sec h2 .num{background:#13203a;color:#fff;border-radius:8px;width:30px;height:30px;display:inline-grid;place-items:center;font-size:15px}
+.k-sec ul{padding-left:20px;margin:6px 0}
+.k-sec li{margin:4px 0}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:15px}
+.flash{animation:flash 1.6s}
+@keyframes flash{0%{box-shadow:0 0 0 4px #ffcf4a}100%{box-shadow:0 0 0 0 transparent}}
+/* exam */
+.exam-layout{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:start}
+@media(max-width:820px){.exam-layout{grid-template-columns:1fr}.side{position:static!important;order:-1}}
+.side{position:sticky;top:76px}
+.navgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:6px 0 12px}
+.navgrid button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 0;font-size:13px}
+.navgrid button.done{background:var(--pri);color:#fff;border-color:var(--pri)}
+.navgrid button.part{background:var(--pri-soft);color:var(--pri);border-color:#c8d5ff}
+.navgrid button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.navgrid button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.navgrid button.half{background:var(--warn);color:#fff;border-color:var(--warn)}
+.part-title{font-weight:700;margin:22px 0 4px;font-size:17px}
+.part-title small{font-weight:400;color:var(--muted)}
+.q{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0;scroll-margin-top:84px}
+.q .qh{font-weight:700;margin-bottom:6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.q .qh .tag{font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;text-align:left;display:flex;gap:8px;align-items:baseline}
+.opt b{min-width:20px}
+.opt:hover{border-color:#aab9ff}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tf{width:100%;border-collapse:collapse;margin-top:8px}
+.tf td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:middle}
+.tf td.ch{width:150px;white-space:nowrap;text-align:right}
+.tfb{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:14px;margin-left:4px}
+.tfb.sel{border-color:var(--pri);background:var(--pri);color:#fff}
+.tfb.right{border-color:var(--ok);background:var(--ok);color:#fff}
+.tfb.wrong{border-color:var(--bad);background:var(--bad);color:#fff}
+.tfb.should{border-color:var(--ok);color:var(--ok)}
+.sa{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.sa input{font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;width:180px}
+.sa input:focus{outline:none;border-color:var(--pri)}
+.expl{margin-top:12px;background:#f8f7f3;border-radius:10px;padding:10px 14px;font-size:15px}
+.expl .verdict{font-weight:700}
+.v-ok{color:var(--ok)} .v-bad{color:var(--bad)} .v-half{color:var(--warn)}
+.q.r-ok{border-left:5px solid var(--ok)} .q.r-bad{border-left:5px solid var(--bad)} .q.r-half{border-left:5px solid var(--warn)}
+/* result */
+.score-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.score-big{font-size:56px;font-weight:700;line-height:1}
+.score-big small{font-size:22px;color:var(--muted)}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:230px 1fr 60px;gap:10px;align-items:center;font-size:14px}
+@media(max-width:600px){.bar{grid-template-columns:1fr 60px}.bar .track{grid-column:1/-1;order:3}}
+.track{height:10px;background:#eee9de;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px}
+.sugg{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin:8px 0}
+.sugg.mid{border-color:var(--warn);background:var(--warn-soft)}
+.sugg a{color:var(--pri);font-weight:700;cursor:pointer}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.hidden{display:none!important}
+.small{font-size:13px}
+.history td{padding:4px 10px 4px 0;font-size:14px}
+.info-form{display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px;margin:14px 0 4px}
+@media(max-width:640px){.info-form{grid-template-columns:1fr}}
+.info-form label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:4px}
+.info-form input{font:inherit;font-weight:400;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
+.info-form input:focus{outline:none;border-color:var(--pri)}
+.stu{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;font-size:15px;margin:4px 0 8px}
+.credit-banner{background:#13203a;color:#fff;border-radius:12px;padding:12px 16px;margin:10px 0}
+.credit-banner a,.credit a{color:#ffcf4a;font-weight:700;text-decoration:none}
+footer.credit{text-align:center;background:#13203a;color:#d6dbe6;padding:16px;font-size:14px}
+@media print{header.top,.side,.noprint,.filter,footer.credit{display:none!important}.exam-layout{display:block}body{background:#fff}.q,.card{break-inside:avoid}
+ .stu::after{content:" · Web của thầy Nguyễn Hữu Trung – THPT Trần Phú – 0964848989"}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Ôn tập cuối HK1 · Toán 10<small>Thầy Nguyễn Hữu Trung · THPT Trần Phú</small></div>
+  <div class="timer" id="timer">90:00</div>
+  <nav class="tabs" id="tabs">
+    <button data-v="home" class="on">Trang chủ</button>
+    <button data-v="learn">Kiến thức cần nhớ</button>
+    <button data-v="d1">Đề 1</button>
+    <button data-v="d2">Đề 2</button>
+    <button data-v="d3">Đề 3</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer class="credit">Web được xây dựng bởi <b>thầy Nguyễn Hữu Trung</b> – THPT Trần Phú – Hoàn Kiếm, Hà Nội · ĐT/Zalo: <a href="tel:0964848989">0964 848 989</a></footer>
+
+<script>
+const R = String.raw;
+
+/* ================= CHỦ ĐỀ ================= */
+const TAGS = {
+  md:  {n:'Mệnh đề & tập hợp', k:'k-md',
+        tip:R`Ôn cách phủ định mệnh đề chứa $\forall,\exists$; các phép toán giao, hợp, hiệu, phần bù trên khoảng/đoạn — vẽ trục số và chú ý đầu mút lấy hay không lấy.`},
+  bpt: {n:'Bất phương trình & hệ BPT bậc nhất hai ẩn', k:'k-bpt',
+        tip:R`Kiểm tra điểm thuộc miền nghiệm bằng cách thay tọa độ vào và so sánh đúng dấu ($>$ hay $\ge$). Bài tối ưu: tìm các đỉnh của miền nghiệm rồi tính $F$ tại từng đỉnh.`},
+  lg:  {n:'Giá trị lượng giác góc từ 0° đến 180°', k:'k-lg',
+        tip:R`Thuộc bảng giá trị đặc biệt; góc tù có $\cos,\tan<0$, $\sin>0$. Dùng $\sin(180^\circ-\alpha)=\sin\alpha$, $\cos(180^\circ-\alpha)=-\cos\alpha$.`},
+  htl: {n:'Hệ thức lượng trong tam giác', k:'k-htl',
+        tip:R`Định lí côsin khi biết 2 cạnh và góc xen giữa (hoặc 3 cạnh); định lí sin khi biết 1 cạnh và 2 góc. Nhớ 3 công thức diện tích và đổi đúng đơn vị góc trên máy tính (chế độ D).`},
+  vt:  {n:'Vectơ (tổng, hiệu, tích với một số)', k:'k-vt',
+        tip:R`Nắm quy tắc ba điểm, quy tắc hình bình hành, quy tắc trung điểm và trọng tâm. Khi phân tích $\overrightarrow{AM}$ theo hai vectơ, chèn điểm và tính tỉ số độ dài kèm hướng.`},
+  td:  {n:'Tọa độ của vectơ', k:'k-td',
+        tip:R`$\overrightarrow{AB}=(x_B-x_A;y_B-y_A)$ (điểm cuối trừ điểm đầu). Hình bình hành $ABCD$ ⇔ $\overrightarrow{AD}=\overrightarrow{BC}$. Nhớ công thức trung điểm, trọng tâm.`},
+  tvh: {n:'Tích vô hướng của hai vectơ', k:'k-tvh',
+        tip:R`$\vec a\cdot\vec b=|\vec a||\vec b|\cos(\vec a,\vec b)=x_1x_2+y_1y_2$. Hai vectơ vuông góc ⇔ tích vô hướng bằng 0. Chú ý góc giữa hai vectơ phải đặt chung điểm đầu.`},
+  tk:  {n:'Thống kê – các số đặc trưng', k:'k-tk',
+        tip:R`Sắp xếp số liệu trước khi tìm trung vị, tứ phân vị. Phương sai $s^2=\overline{x^2}-\bar x^2$; độ lệch chuẩn là căn của phương sai. Đọc kỹ yêu cầu làm tròn.`}
+};
+
+const V = x=>R`\overrightarrow{${x}}`;
+
+/* ================= ĐỀ THI ================= */
+const EXAMS = [
+{ id:'d1', name:'Đề số 1', level:'Cơ bản – làm quen cấu trúc',
+  I:[
+    {t:'md', q:R`Câu nào sau đây là mệnh đề?`, o:[R`Số 7 là số nguyên tố.`,R`Hôm nay trời đẹp quá!`,R`$x+1>3$.`,R`Bạn học lớp mấy?`], a:0,
+     e:R`Mệnh đề là câu khẳng định có tính đúng hoặc sai xác định. Câu cảm thán, câu hỏi không phải mệnh đề; "$x+1>3$" là mệnh đề chứa biến.`},
+    {t:'md', q:R`Cho $A=\{1;2;3;4\}$, $B=\{2;4;6\}$. Tập $A\cap B$ là`, o:[R`$\{2;4\}$`,R`$\{1;2;3;4;6\}$`,R`$\{1;3\}$`,R`$\{6\}$`], a:0,
+     e:R`$A\cap B$ gồm các phần tử thuộc cả $A$ và $B$: $\{2;4\}$.`},
+    {t:'md', q:R`Tập hợp $[-2;3)$ là tập`, o:[R`$\{x\in\mathbb R\mid -2\le x<3\}$`,R`$\{x\in\mathbb R\mid -2<x\le3\}$`,R`$\{x\in\mathbb R\mid -2<x<3\}$`,R`$\{x\in\mathbb R\mid -2\le x\le3\}$`], a:0,
+     e:R`Dấu "[" lấy đầu mút $-2$, dấu ")" không lấy $3$.`},
+    {t:'bpt', q:R`Cặp số nào sau đây là nghiệm của bất phương trình $x+2y>4$?`, o:[R`$(1;2)$`,R`$(0;1)$`,R`$(2;1)$`,R`$(-1;2)$`], a:0,
+     e:R`$1+2\cdot2=5>4$ ✓. Các cặp còn lại cho $2$; $4$ (không lớn hơn 4); $3$.`},
+    {t:'lg', q:R`Giá trị của $\sin30^\circ$ bằng`, o:[R`$\dfrac12$`,R`$\dfrac{\sqrt3}{2}$`,R`$\dfrac{\sqrt2}{2}$`,R`$1$`], a:0,
+     e:R`$\sin30^\circ=\dfrac12$.`},
+    {t:'lg', q:R`Giá trị của $\cos150^\circ$ bằng`, o:[R`$-\dfrac{\sqrt3}{2}$`,R`$\dfrac{\sqrt3}{2}$`,R`$-\dfrac12$`,R`$\dfrac12$`], a:0,
+     e:R`$\cos150^\circ=-\cos30^\circ=-\dfrac{\sqrt3}{2}$.`},
+    {t:'htl', q:R`Cho tam giác $ABC$ với $BC=a,\ CA=b,\ AB=c$. Khẳng định nào sau đây đúng?`, o:[R`$a^2=b^2+c^2-2bc\cos A$`,R`$a^2=b^2+c^2+2bc\cos A$`,R`$a^2=b^2+c^2-bc\cos A$`,R`$a^2=b^2-c^2-2bc\cos A$`], a:0,
+     e:R`Định lí côsin: $a^2=b^2+c^2-2bc\cos A$.`},
+    {t:'htl', q:R`Tam giác $ABC$ có $AB=4$, $AC=5$, $\widehat{BAC}=30^\circ$. Diện tích tam giác $ABC$ là`, o:[R`$5$`,R`$10$`,R`$5\sqrt3$`,R`$10\sqrt3$`], a:0,
+     e:R`$S=\dfrac12AB\cdot AC\cdot\sin A=\dfrac12\cdot4\cdot5\cdot\dfrac12=5$.`},
+    {t:'vt', q:R`Cho hình bình hành $ABCD$. Vectơ $${V('AB')}+${V('AD')}$ bằng`, o:[R`$${V('AC')}$`,R`$${V('BD')}$`,R`$${V('CA')}$`,R`$${V('DB')}$`], a:0,
+     e:R`Quy tắc hình bình hành: $${V('AB')}+${V('AD')}=${V('AC')}$.`},
+    {t:'vt', q:R`Cho $I$ là trung điểm của đoạn thẳng $AB$. Khẳng định nào sau đây đúng?`, o:[R`$${V('IA')}+${V('IB')}=\vec0$`,R`$${V('IA')}=${V('IB')}$`,R`$${V('AI')}=${V('AB')}$`,R`$${V('IA')}-${V('IB')}=\vec0$`], a:0,
+     e:R`$${V('IA')},\ ${V('IB')}$ ngược hướng, cùng độ dài nên tổng bằng $\vec 0$.`},
+    {t:'td', q:R`Trong mặt phẳng $Oxy$, cho $\vec a=(1;2)$, $\vec b=(3;-1)$. Tọa độ của $\vec a+\vec b$ là`, o:[R`$(4;1)$`,R`$(-2;3)$`,R`$(4;3)$`,R`$(2;-3)$`], a:0,
+     e:R`$\vec a+\vec b=(1+3;\ 2-1)=(4;1)$.`},
+    {t:'tk', q:R`Cho mẫu số liệu: $2;\ 4;\ 4;\ 5;\ 7;\ 8$. Mốt của mẫu số liệu là`, o:[R`$4$`,R`$5$`,R`$7$`,R`$8$`], a:0,
+     e:R`Giá trị $4$ xuất hiện nhiều nhất (2 lần).`}
+  ],
+  II:[
+    {t:'md', q:R`Cho hai tập hợp $A=[-1;4)$ và $B=(2;6]$.`,
+     s:[R`$A\cap B=(2;4)$.`,R`$A\cup B=[-1;6]$.`,R`$A\setminus B=[-1;2)$.`,R`$\mathbb R\setminus A=(-\infty;-1)\cup[4;+\infty)$.`],
+     a:[true,true,false,true],
+     e:[R`Phần chung của hai tập là $(2;4)$. Đúng.`,R`Hợp từ $-1$ (lấy) đến $6$ (lấy). Đúng.`,R`$2\notin B$ nên $2\in A\setminus B$: $A\setminus B=[-1;2]$. Sai.`,R`Phần bù của $[-1;4)$ là $(-\infty;-1)\cup[4;+\infty)$. Đúng.`]},
+    {t:'htl', q:R`Cho tam giác $ABC$ có $AB=5$, $AC=8$, $\widehat{BAC}=60^\circ$.`,
+     s:[R`$BC=7$.`,R`Diện tích tam giác $ABC$ bằng $10\sqrt3$.`,R`Bán kính đường tròn ngoại tiếp tam giác là $R=\dfrac{7\sqrt3}{2}$.`,R`Độ dài đường cao kẻ từ $A$ bằng $\dfrac{20\sqrt3}{7}$.`],
+     a:[true,true,false,true],
+     e:[R`$BC^2=25+64-2\cdot5\cdot8\cdot\dfrac12=49\Rightarrow BC=7$. Đúng.`,R`$S=\dfrac12\cdot5\cdot8\cdot\dfrac{\sqrt3}{2}=10\sqrt3$. Đúng.`,R`$R=\dfrac{BC}{2\sin A}=\dfrac{7}{\sqrt3}=\dfrac{7\sqrt3}{3}$. Sai.`,R`$h_a=\dfrac{2S}{BC}=\dfrac{20\sqrt3}{7}$. Đúng.`]},
+    {t:'td', q:R`Trong mặt phẳng $Oxy$, cho $A(1;2)$, $B(3;-2)$, $C(-1;0)$.`,
+     s:[R`$${V('AB')}=(2;-4)$.`,R`Trung điểm của $BC$ là $(1;-1)$.`,R`Trọng tâm tam giác $ABC$ là $G(1;1)$.`,R`Tam giác $ABC$ vuông tại $A$.`],
+     a:[true,true,false,false],
+     e:[R`$(3-1;\,-2-2)=(2;-4)$. Đúng.`,R`$\left(\dfrac{3-1}{2};\dfrac{-2+0}{2}\right)=(1;-1)$. Đúng.`,R`$G\left(\dfrac{1+3-1}{3};\dfrac{2-2+0}{3}\right)=(1;0)$. Sai.`,R`$${V('AC')}=(-2;-2)$, $${V('AB')}\cdot${V('AC')}=-4+8=4\ne0$. Sai.`]},
+    {t:'tk', q:R`Điểm kiểm tra của 7 học sinh: $5;\ 6;\ 7;\ 7;\ 8;\ 9;\ 10$.`,
+     s:[R`Số trung bình bằng $7$.`,R`Trung vị bằng $7$.`,R`Khoảng biến thiên bằng $5$.`,R`Khoảng tứ phân vị bằng $3$.`],
+     a:[false,true,true,true],
+     e:[R`$\bar x=\dfrac{52}{7}\approx7{,}43$. Sai.`,R`Giá trị thứ 4 là $7$. Đúng.`,R`$10-5=5$. Đúng.`,R`$Q_1=6$ (trung vị của $5;6;7$), $Q_3=9$ (trung vị của $8;9;10$) ⇒ $\Delta_Q=3$. Đúng.`]}
+  ],
+  III:[
+    {t:'md', q:R`Lớp 10A có 40 học sinh, trong đó 25 em thích Toán, 20 em thích Văn, 8 em thích cả hai môn. Hỏi có bao nhiêu học sinh không thích môn nào trong hai môn trên?`, a:3,
+     e:R`Số em thích ít nhất một môn: $25+20-8=37$. Không thích môn nào: $40-37=\mathbf3$.`},
+    {t:'lg', q:R`Cho $\sin\alpha=\dfrac35$ với $90^\circ<\alpha<180^\circ$. Tính $\cos\alpha$.`, a:-0.8,
+     e:R`$\cos^2\alpha=1-\dfrac9{25}=\dfrac{16}{25}$; $\alpha$ tù nên $\cos\alpha=-\dfrac45=\mathbf{-0{,}8}$.`},
+    {t:'htl', q:R`Tam giác $ABC$ có $BC=7$, $CA=8$, $AB=5$. Tính số đo góc $A$ (đơn vị: độ).`, a:60,
+     e:R`$\cos A=\dfrac{8^2+5^2-7^2}{2\cdot8\cdot5}=\dfrac{40}{80}=\dfrac12\Rightarrow A=\mathbf{60^\circ}$.`},
+    {t:'td', q:R`Cho $\vec a=(2;-1)$, $\vec b=(1;3)$. Tính độ dài vectơ $2\vec a-\vec b$ (làm tròn đến hàng phần trăm).`, a:5.83,
+     e:R`$2\vec a-\vec b=(3;-5)$, độ dài $\sqrt{9+25}=\sqrt{34}\approx\mathbf{5{,}83}$.`},
+    {t:'tvh', q:R`Cho hai vectơ $\vec a,\vec b$ có $|\vec a|=3$, $|\vec b|=4$ và góc giữa chúng bằng $60^\circ$. Tính $\vec a\cdot\vec b$.`, a:6,
+     e:R`$\vec a\cdot\vec b=3\cdot4\cdot\cos60^\circ=\mathbf6$.`},
+    {t:'tk', q:R`Tính phương sai của mẫu số liệu: $2;\ 4;\ 6;\ 8;\ 10$.`, a:8,
+     e:R`$\bar x=6$; $s^2=\dfrac{16+4+0+4+16}{5}=\mathbf8$.`}
+  ]
+},
+{ id:'d2', name:'Đề số 2', level:'Trung bình – sát đề kiểm tra',
+  I:[
+    {t:'md', q:R`Mệnh đề phủ định của mệnh đề "$\forall x\in\mathbb R,\ x^2\ge0$" là`, o:[R`$\exists x\in\mathbb R,\ x^2<0$`,R`$\forall x\in\mathbb R,\ x^2<0$`,R`$\exists x\in\mathbb R,\ x^2\ge0$`,R`$\exists x\in\mathbb R,\ x^2\le0$`], a:0,
+     e:R`Phủ định của "$\forall x, P(x)$" là "$\exists x, \overline{P(x)}$"; phủ định của $\ge$ là $<$.`},
+    {t:'md', q:R`Tập hợp $\{a;b;c\}$ có bao nhiêu tập hợp con?`, o:[R`$8$`,R`$6$`,R`$7$`,R`$3$`], a:0,
+     e:R`Tập có $n$ phần tử có $2^n$ tập con: $2^3=8$ (kể cả $\varnothing$ và chính nó).`},
+    {t:'bpt', q:R`Hệ nào sau đây là hệ bất phương trình bậc nhất hai ẩn?`, o:[R`$\begin{cases}x+y>1\\2x-y\le3\end{cases}$`,R`$\begin{cases}x^2+y>1\\x-y\le3\end{cases}$`,R`$\begin{cases}xy>2\\x+y<1\end{cases}$`,R`$\begin{cases}x+\frac1y>1\\x\ge0\end{cases}$`], a:0,
+     e:R`Mỗi bất phương trình phải có dạng $ax+by+c<0$ (hoặc $>,\le,\ge$). Các hệ còn lại có $x^2$, $xy$, $\frac1y$.`},
+    {t:'bpt', q:R`Điểm nào sau đây thuộc miền nghiệm của bất phương trình $2x-y\le3$?`, o:[R`$(0;0)$`,R`$(3;0)$`,R`$(2;-1)$`,R`$(4;2)$`], a:0,
+     e:R`$2\cdot0-0=0\le3$ ✓. Các điểm khác cho $6;\ 5;\ 6$ đều lớn hơn 3.`},
+    {t:'lg', q:R`Với $0^\circ\le\alpha\le180^\circ$, đẳng thức nào sau đây đúng?`, o:[R`$\sin(180^\circ-\alpha)=\sin\alpha$`,R`$\cos(180^\circ-\alpha)=\cos\alpha$`,R`$\tan(180^\circ-\alpha)=\tan\alpha$ ($\alpha\ne90^\circ$)`,R`$\sin(180^\circ-\alpha)=-\sin\alpha$`], a:0,
+     e:R`Hai góc bù nhau có $\sin$ bằng nhau; $\cos,\tan,\cot$ đối nhau.`},
+    {t:'lg', q:R`Giá trị của $\cos60^\circ+\sin150^\circ$ bằng`, o:[R`$1$`,R`$\sqrt3$`,R`$\dfrac{1+\sqrt3}{2}$`,R`$0$`], a:0,
+     e:R`$\dfrac12+\sin30^\circ=\dfrac12+\dfrac12=1$.`},
+    {t:'htl', q:R`Cho tam giác $ABC$ có $BC=a$ và bán kính đường tròn ngoại tiếp $R$. Khẳng định nào đúng?`, o:[R`$\dfrac{a}{\sin A}=2R$`,R`$\dfrac{a}{\sin A}=R$`,R`$a\sin A=2R$`,R`$\dfrac{a}{\cos A}=2R$`], a:0,
+     e:R`Định lí sin: $\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$.`},
+    {t:'htl', q:R`Tam giác $ABC$ có $BC=6$, $\widehat A=30^\circ$. Bán kính đường tròn ngoại tiếp tam giác là`, o:[R`$6$`,R`$3$`,R`$12$`,R`$2\sqrt3$`], a:0,
+     e:R`$R=\dfrac{a}{2\sin A}=\dfrac{6}{2\cdot\frac12}=6$.`},
+    {t:'vt', q:R`Với ba điểm $A,B,C$ bất kỳ, đẳng thức nào sau đây đúng?`, o:[R`$${V('AB')}+${V('BC')}=${V('AC')}$`,R`$${V('AB')}-${V('AC')}=${V('BC')}$`,R`$${V('AB')}+${V('AC')}=${V('BC')}$`,R`$${V('AB')}-${V('BC')}=${V('AC')}$`], a:0,
+     e:R`Quy tắc ba điểm. Lưu ý $${V('AB')}-${V('AC')}=${V('CB')}$ chứ không phải $${V('BC')}$.`},
+    {t:'vt', q:R`Cho $G$ là trọng tâm tam giác $ABC$, $M$ là trung điểm $BC$. Đẳng thức nào sau đây đúng?`, o:[R`$${V('AG')}=\dfrac23${V('AM')}$`,R`$${V('AG')}=\dfrac12${V('AM')}$`,R`$${V('AG')}=\dfrac32${V('AM')}$`,R`$${V('GA')}=\dfrac23${V('AM')}$`], a:0,
+     e:R`$G$ nằm trên $AM$, $AG=\dfrac23AM$ và cùng hướng nên $${V('AG')}=\dfrac23${V('AM')}$.`},
+    {t:'td', q:R`Cho $A(1;3)$, $B(5;-1)$. Tọa độ trung điểm $I$ của $AB$ là`, o:[R`$(3;1)$`,R`$(2;-2)$`,R`$(4;-4)$`,R`$(6;2)$`], a:0,
+     e:R`$I\left(\dfrac{1+5}{2};\dfrac{3-1}{2}\right)=(3;1)$.`},
+    {t:'tk', q:R`Độ lệch chuẩn của một mẫu số liệu là`, o:[R`căn bậc hai số học của phương sai`,R`bình phương của phương sai`,R`hiệu giữa giá trị lớn nhất và nhỏ nhất`,R`hiệu $Q_3-Q_1$`], a:0,
+     e:R`$s=\sqrt{s^2}$. Hiệu max − min là khoảng biến thiên; $Q_3-Q_1$ là khoảng tứ phân vị.`}
+  ],
+  II:[
+    {t:'bpt', q:R`Cho hệ bất phương trình $\begin{cases}x\ge0\\y\ge0\\x+y\le4\end{cases}$ có miền nghiệm $D$.`,
+     s:[R`Điểm $(1;2)$ thuộc $D$.`,R`Điểm $(3;2)$ thuộc $D$.`,R`$D$ là một tam giác có diện tích bằng $8$.`,R`Giá trị lớn nhất của $F=x+2y$ trên $D$ bằng $8$.`],
+     a:[true,false,true,true],
+     e:[R`$1\ge0,\ 2\ge0,\ 3\le4$. Đúng.`,R`$3+2=5>4$. Sai.`,R`$D$ là tam giác $O(0;0)$, $(4;0)$, $(0;4)$, diện tích $\dfrac12\cdot4\cdot4=8$. Đúng.`,R`$F(0;0)=0$, $F(4;0)=4$, $F(0;4)=8$ ⇒ max $=8$. Đúng.`]},
+    {t:'htl', q:R`Một người đứng cách chân tháp 20 m, mắt người đó cách mặt đất 1,5 m và nhìn đỉnh tháp với góc nâng $40^\circ$ (so với phương nằm ngang).`,
+     s:[R`Phần chiều cao tháp tính từ ngang tầm mắt trở lên bằng $20\tan40^\circ$ (m).`,R`Phần chiều cao đó xấp xỉ $16{,}78$ m.`,R`Chiều cao của tháp xấp xỉ $16{,}78$ m.`,R`Khoảng cách từ mắt người đến đỉnh tháp xấp xỉ $26{,}11$ m.`],
+     a:[true,true,false,true],
+     e:[R`Tam giác vuông có cạnh kề $20$, góc $40^\circ$ ⇒ cạnh đối $=20\tan40^\circ$. Đúng.`,R`$20\cdot0{,}8391\approx16{,}78$. Đúng.`,R`Phải cộng chiều cao mắt: $16{,}78+1{,}5\approx18{,}28$ m. Sai.`,R`$\dfrac{20}{\cos40^\circ}\approx\dfrac{20}{0{,}766}\approx26{,}11$ m. Đúng.`]},
+    {t:'tvh', q:R`Cho $\vec a=(1;2)$, $\vec b=(-2;1)$.`,
+     s:[R`$\vec a\cdot\vec b=0$.`,R`$|\vec a|=\sqrt5$.`,R`$\vec a$ và $\vec b$ cùng phương.`,R`Góc giữa $\vec a$ và $\vec a+\vec b$ bằng $45^\circ$.`],
+     a:[true,true,false,true],
+     e:[R`$1\cdot(-2)+2\cdot1=0$. Đúng.`,R`$\sqrt{1+4}=\sqrt5$. Đúng.`,R`$\vec a\perp\vec b$ (tích vô hướng 0) nên không cùng phương. Sai.`,R`$\vec a+\vec b=(-1;3)$; $\cos=\dfrac{-1+6}{\sqrt5\cdot\sqrt{10}}=\dfrac{5}{5\sqrt2}=\dfrac1{\sqrt2}$ ⇒ $45^\circ$. Đúng.`]},
+    {t:'tk', q:R`Điểm kiểm tra của 12 học sinh cho bởi bảng tần số:<br><table class="struct" style="margin-top:6px"><tr><th>Điểm</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>Tần số</th><td>2</td><td>3</td><td>4</td><td>2</td><td>1</td></tr></table>`,
+     s:[R`Mốt của mẫu số liệu là $7$.`,R`Số trung bình bằng $6{,}75$.`,R`Trung vị bằng $6{,}5$.`,R`Khoảng biến thiên bằng $5$.`],
+     a:[true,true,false,false],
+     e:[R`Điểm 7 có tần số lớn nhất (4). Đúng.`,R`$\bar x=\dfrac{10+18+28+16+9}{12}=\dfrac{81}{12}=6{,}75$. Đúng.`,R`Giá trị thứ 6 và 7 đều là $7$ ⇒ $M_e=7$. Sai.`,R`$9-5=4$. Sai.`]}
+  ],
+  III:[
+    {t:'md', q:R`Tập hợp $(-3;5]$ có bao nhiêu phần tử là số nguyên?`, a:8,
+     e:R`Các số nguyên: $-2;-1;0;1;2;3;4;5$ ⇒ $\mathbf8$ số.`},
+    {t:'bpt', q:R`Một xưởng sản xuất hai loại sản phẩm I và II. Mỗi sản phẩm I cần 2 giờ máy A và 1 giờ máy B; mỗi sản phẩm II cần 1 giờ máy A và 2 giờ máy B. Mỗi ngày máy A chạy tối đa 10 giờ, máy B tối đa 8 giờ. Lãi mỗi sản phẩm I là 3 triệu đồng, mỗi sản phẩm II là 2 triệu đồng. Tiền lãi lớn nhất mỗi ngày là bao nhiêu triệu đồng?`, a:16,
+     e:R`Ràng buộc: $2x+y\le10$, $x+2y\le8$, $x,y\ge0$. Đỉnh: $(0;0),(5;0),(4;2),(0;4)$. $F=3x+2y$: $0;15;\mathbf{16};8$ ⇒ lãi lớn nhất 16 triệu.`},
+    {t:'htl', q:R`Tam giác có ba cạnh $5;\ 6;\ 7$. Tính diện tích tam giác (làm tròn đến hàng phần trăm).`, a:14.7,
+     e:R`Heron: $p=9$, $S=\sqrt{9\cdot4\cdot3\cdot2}=\sqrt{216}\approx\mathbf{14{,}70}$.`},
+    {t:'vt', q:R`Hai lực $\vec F_1,\vec F_2$ cùng đặt vào một vật, có độ lớn lần lượt $30$ N và $40$ N và vuông góc với nhau. Tính độ lớn hợp lực (đơn vị N).`, a:50,
+     e:R`Hợp lực là đường chéo hình chữ nhật: $\sqrt{30^2+40^2}=\mathbf{50}$ N.`},
+    {t:'td', q:R`Cho $A(2;1)$, $B(4;5)$, $C(-1;3)$. Tìm $D(x;y)$ sao cho $ABCD$ là hình bình hành. Tính $x+y$.`, a:-4,
+     e:R`$${V('AD')}=${V('BC')}=(-5;-2)\Rightarrow D(-3;-1)$ ⇒ $x+y=\mathbf{-4}$.`},
+    {t:'tk', q:R`Tính phương sai của mẫu số liệu: $3;\ 5;\ 6;\ 6;\ 8;\ 10$ (làm tròn đến hàng phần trăm).`, a:4.89,
+     e:R`$\bar x=\dfrac{38}{6}$; $\overline{x^2}=\dfrac{270}{6}=45$; $s^2=45-\left(\dfrac{38}{6}\right)^2\approx\mathbf{4{,}89}$.`}
+  ]
+},
+{ id:'d3', name:'Đề số 3', level:'Nâng cao – vận dụng',
+  I:[
+    {t:'md', q:R`Mệnh đề đảo của mệnh đề "Nếu tứ giác là hình vuông thì nó là hình chữ nhật" là`, o:[R`Nếu tứ giác là hình chữ nhật thì nó là hình vuông`,R`Nếu tứ giác không là hình vuông thì nó không là hình chữ nhật`,R`Tứ giác là hình vuông khi và chỉ khi nó là hình chữ nhật`,R`Nếu tứ giác không là hình chữ nhật thì nó không là hình vuông`], a:0,
+     e:R`Mệnh đề đảo của $P\Rightarrow Q$ là $Q\Rightarrow P$.`},
+    {t:'md', q:R`Tập hợp $A=\{x\in\mathbb N\mid x<4\}$ được viết dưới dạng liệt kê là`, o:[R`$\{0;1;2;3\}$`,R`$\{1;2;3\}$`,R`$\{0;1;2;3;4\}$`,R`$\{1;2;3;4\}$`], a:0,
+     e:R`$\mathbb N$ chứa số $0$, và $x<4$ nên không lấy $4$.`},
+    {t:'md', q:R`Cho $A=(1;5]$, $B=[3;7)$. Tập $A\setminus B$ là`, o:[R`$(1;3)$`,R`$(1;3]$`,R`$[5;7)$`,R`$(5;7)$`], a:0,
+     e:R`Bỏ khỏi $A$ phần thuộc $B$ (từ $3$ trở đi, lấy cả $3$): còn $(1;3)$.`},
+    {t:'bpt', q:R`Điểm $O(0;0)$ thuộc miền nghiệm của bất phương trình nào sau đây?`, o:[R`$x-2y+3>0$`,R`$x+y-2>0$`,R`$2x-y+1<0$`,R`$x+3y\ge1$`], a:0,
+     e:R`Thay $(0;0)$: $3>0$ đúng; các BPT còn lại cho $-2>0$, $1<0$, $0\ge1$ đều sai.`},
+    {t:'lg', q:R`Giá trị của $\tan135^\circ$ bằng`, o:[R`$-1$`,R`$1$`,R`$-\sqrt3$`,R`$\dfrac{\sqrt3}{3}$`], a:0,
+     e:R`$\tan135^\circ=-\tan45^\circ=-1$.`},
+    {t:'lg', q:R`Cho góc $\alpha$ tù có $\cos\alpha=-\dfrac12$. Giá trị $\sin\alpha$ bằng`, o:[R`$\dfrac{\sqrt3}{2}$`,R`$-\dfrac{\sqrt3}{2}$`,R`$\dfrac12$`,R`$\dfrac34$`], a:0,
+     e:R`$\sin^2\alpha=\dfrac34$, với $0^\circ<\alpha<180^\circ$ thì $\sin\alpha>0$ ⇒ $\dfrac{\sqrt3}{2}$.`},
+    {t:'htl', q:R`Tam giác $ABC$ có $a^2=b^2+c^2+bc$. Số đo góc $A$ là`, o:[R`$120^\circ$`,R`$60^\circ$`,R`$150^\circ$`,R`$45^\circ$`], a:0,
+     e:R`So với $a^2=b^2+c^2-2bc\cos A$: $-2\cos A=1\Rightarrow\cos A=-\dfrac12\Rightarrow A=120^\circ$.`},
+    {t:'htl', q:R`Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a$ bằng`, o:[R`$\dfrac{a\sqrt3}{3}$`,R`$\dfrac{a\sqrt3}{2}$`,R`$\dfrac{a\sqrt3}{6}$`,R`$\dfrac a2$`], a:0,
+     e:R`$R=\dfrac{a}{2\sin60^\circ}=\dfrac{a}{\sqrt3}=\dfrac{a\sqrt3}{3}$.`},
+    {t:'vt', q:R`Cho hình vuông $ABCD$ cạnh $a$. Độ dài vectơ $${V('AB')}-${V('AD')}$ bằng`, o:[R`$a\sqrt2$`,R`$2a$`,R`$a$`,R`$0$`], a:0,
+     e:R`$${V('AB')}-${V('AD')}=${V('DB')}$, độ dài bằng đường chéo $a\sqrt2$.`},
+    {t:'vt', q:R`Ba điểm phân biệt $A,B,C$ thẳng hàng khi và chỉ khi`, o:[R`có số $k\ne0$ sao cho $${V('AB')}=k${V('AC')}$`,R`$AB=AC$`,R`$${V('AB')}+${V('AC')}=\vec0$`,R`$${V('AB')}\cdot${V('AC')}=0$`], a:0,
+     e:R`Điều kiện thẳng hàng: $${V('AB')}$ và $${V('AC')}$ cùng phương.`},
+    {t:'tvh', q:R`Với hai vectơ khác $\vec0$, khẳng định nào sau đây đúng?`, o:[R`$\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos(\vec a,\vec b)$`,R`$\vec a\cdot\vec b=|\vec a|\,|\vec b|\sin(\vec a,\vec b)$`,R`$\vec a\cdot\vec b=|\vec a|+|\vec b|$`,R`$\vec a\cdot\vec b=|\vec a|\,|\vec b|$`], a:0,
+     e:R`Định nghĩa tích vô hướng. $|\vec a||\vec b|$ chỉ đúng khi hai vectơ cùng hướng.`},
+    {t:'tk', q:R`Cho mẫu số liệu: $1;\ 3;\ 4;\ 6;\ 7;\ 9;\ 10;\ 12$. Tứ phân vị thứ nhất $Q_1$ là`, o:[R`$3{,}5$`,R`$3$`,R`$4$`,R`$4{,}5$`], a:0,
+     e:R`$n=8$, nửa dưới $1;3;4;6$ có trung vị $\dfrac{3+4}{2}=3{,}5$.`}
+  ],
+  II:[
+    {t:'md', q:R`Cho $A=\{x\in\mathbb R\mid |x|\le2\}$ và $B=(1;+\infty)$.`,
+     s:[R`$A=[-2;2]$.`,R`$A\cap B=(1;2]$.`,R`$A\cup B=[-2;+\infty)$.`,R`$\mathbb R\setminus B=(-\infty;1)$.`],
+     a:[true,true,true,false],
+     e:[R`$|x|\le2\Leftrightarrow-2\le x\le2$. Đúng.`,R`Phần chung: $1<x\le2$. Đúng.`,R`Hợp từ $-2$ đến $+\infty$. Đúng.`,R`$1\notin B$ nên $\mathbb R\setminus B=(-\infty;1]$. Sai.`]},
+    {t:'htl', q:R`Hai bạn đứng tại $A$ và $B$ bên bờ sông, cách nhau $100$ m, quan sát cái cây $C$ ở bờ bên kia. Đo được $\widehat{CAB}=60^\circ$, $\widehat{CBA}=75^\circ$.`,
+     s:[R`$\widehat{ACB}=45^\circ$.`,R`$AC\approx136{,}60$ m.`,R`$BC\approx115{,}47$ m.`,R`Khoảng cách từ cây $C$ đến đường thẳng $AB$ xấp xỉ $118{,}30$ m.`],
+     a:[true,true,false,true],
+     e:[R`$180^\circ-60^\circ-75^\circ=45^\circ$. Đúng.`,R`Định lí sin: $AC=\dfrac{100\sin75^\circ}{\sin45^\circ}\approx136{,}60$. Đúng.`,R`$BC=\dfrac{100\sin60^\circ}{\sin45^\circ}\approx122{,}47$. Sai.`,R`$h=AC\sin60^\circ\approx136{,}60\cdot0{,}866\approx118{,}30$. Đúng.`]},
+    {t:'tvh', q:R`Trong $Oxy$ cho $A(-1;1)$, $B(2;4)$, $C(5;1)$.`,
+     s:[R`$${V('AB')}=(3;3)$.`,R`Tam giác $ABC$ vuông tại $B$.`,R`Diện tích tam giác $ABC$ bằng $18$.`,R`Tâm đường tròn ngoại tiếp tam giác $ABC$ là $I(2;1)$.`],
+     a:[true,true,false,true],
+     e:[R`$(2+1;4-1)=(3;3)$. Đúng.`,R`$${V('BA')}=(-3;-3)$, $${V('BC')}=(3;-3)$, tích vô hướng $-9+9=0$. Đúng.`,R`$S=\dfrac12BA\cdot BC=\dfrac12\cdot3\sqrt2\cdot3\sqrt2=9$. Sai.`,R`Tam giác vuông tại $B$ ⇒ tâm là trung điểm cạnh huyền $AC$: $(2;1)$. Đúng.`]},
+    {t:'tk', q:R`Thời gian (phút) chạy 1 km của 10 học sinh: $8;\ 9;\ 9;\ 10;\ 11;\ 11;\ 12;\ 13;\ 14;\ 23$.`,
+     s:[R`Trung vị bằng $11$.`,R`Tứ phân vị thứ nhất $Q_1=9$.`,R`Giá trị $23$ là giá trị bất thường.`,R`Nếu bỏ giá trị $23$ thì số trung bình của mẫu bằng $11$.`],
+     a:[true,true,true,false],
+     e:[R`$M_e=\dfrac{11+11}{2}=11$. Đúng.`,R`Nửa dưới $8;9;9;10;11$ ⇒ $Q_1=9$. Đúng.`,R`$Q_3=13$, $\Delta_Q=4$; $Q_3+1{,}5\Delta_Q=19<23$ ⇒ bất thường. Đúng.`,R`$\dfrac{120-23}{9}=\dfrac{97}{9}\approx10{,}78$. Sai.`]}
+  ],
+  III:[
+    {t:'md', q:R`Có bao nhiêu số nguyên $m$ để $[m;m+2]\subset(-3;6)$?`, a:6,
+     e:R`Cần $m>-3$ và $m+2<6\Leftrightarrow m<4$. $m\in\{-2;-1;0;1;2;3\}$ ⇒ $\mathbf6$.`},
+    {t:'bpt', q:R`Tìm giá trị nhỏ nhất của $F=x-y$ trên miền nghiệm của hệ $\begin{cases}x\ge0,\ y\ge0\\x+y\le5\\x-y\ge-3\end{cases}$.`, a:-3,
+     e:R`Đỉnh: $(0;0),(5;0),(1;4),(0;3)$. $F$: $0;5;-3;-3$ ⇒ min $=\mathbf{-3}$.`},
+    {t:'htl', q:R`Tam giác $ABC$ có $AB=5$, $BC=7$, $CA=8$. Tính diện tích tam giác (làm tròn đến hàng phần trăm).`, a:17.32,
+     e:R`$\cos A=\dfrac{25+64-49}{80}=\dfrac12\Rightarrow\sin A=\dfrac{\sqrt3}2$; $S=\dfrac12\cdot5\cdot8\cdot\dfrac{\sqrt3}{2}=10\sqrt3\approx\mathbf{17{,}32}$.`},
+    {t:'tvh', q:R`Cho $|\vec a|=2$, $|\vec b|=3$, $|\vec a+\vec b|=\sqrt7$. Tính góc giữa $\vec a$ và $\vec b$ (đơn vị: độ).`, a:120,
+     e:R`$7=4+9+2\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=-3$; $\cos=\dfrac{-3}{6}=-\dfrac12$ ⇒ $\mathbf{120^\circ}$.`},
+    {t:'td', q:R`Cho $A(1;2)$, $B(4;3)$. Điểm $M(x;0)$ trên trục $Ox$ sao cho $MA+MB$ nhỏ nhất. Tìm $x$.`, a:2.2,
+     e:R`Lấy $A'(1;-2)$ đối xứng $A$ qua $Ox$. $M=A'B\cap Ox$: đường $A'B$ có hệ số góc $\dfrac53$, $0=-2+\dfrac53(x-1)\Rightarrow x=\mathbf{2{,}2}$.`},
+    {t:'tk', q:R`Tính độ lệch chuẩn của mẫu số liệu: $4;\ 6;\ 8;\ 10;\ 12$ (làm tròn đến hàng phần trăm).`, a:2.83,
+     e:R`$\bar x=8$; $s^2=\dfrac{16+4+0+4+16}{5}=8$; $s=\sqrt8\approx\mathbf{2{,}83}$.`}
+  ]
+}
+];
+
+/* Xáo trộn phương án Phần I theo hạt giống cố định */
+(function(){
+  let seed=20261219;
+  const rnd=()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; };
+  EXAMS.forEach(ex=>ex.I.forEach(q=>{
+    const idx=[0,1,2,3];
+    for(let i=3;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+    q.o=idx.map(k=>q.o[k]); q.a=idx.indexOf(q.a);
+  }));
+})();
+
+/* ================= KIẾN THỨC ================= */
+const KNOW = R`
+<h1>Kiến thức cần nhớ – Toán 10 học kỳ 1</h1>
+<p class="muted">Bấm vào mục để chuyển nhanh.</p>
+<div class="k-toc">
+ <a href="#k-md">1. Mệnh đề & tập hợp</a><a href="#k-bpt">2. BPT bậc nhất hai ẩn</a><a href="#k-lg">3. GTLG 0°–180°</a><a href="#k-htl">4. Hệ thức lượng</a>
+ <a href="#k-vt">5. Vectơ</a><a href="#k-td">6. Tọa độ</a><a href="#k-tvh">7. Tích vô hướng</a><a href="#k-tk">8. Thống kê</a>
+</div>
+
+<section class="card k-sec" id="k-md"><h2><span class="num">1</span>Mệnh đề & tập hợp</h2>
+<ul><li>Mệnh đề: câu khẳng định đúng hoặc sai (không phải cả hai). Phủ định của $P$ là $\overline P$.</li>
+<li>Phủ định: $\overline{\forall x, P(x)}$ là $\exists x, \overline{P(x)}$; $\overline{\exists x, P(x)}$ là $\forall x, \overline{P(x)}$. Phủ định của $>$ là $\le$, của $=$ là $\ne$.</li>
+<li>Mệnh đề kéo theo $P\Rightarrow Q$ chỉ sai khi $P$ đúng, $Q$ sai. Mệnh đề đảo: $Q\Rightarrow P$. Tương đương $P\Leftrightarrow Q$.</li>
+<li>Tập có $n$ phần tử có $2^n$ tập con. $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$; $0\in\mathbb N$.</li>
+<li>$A\cap B$: thuộc cả hai; $A\cup B$: thuộc ít nhất một; $A\setminus B$: thuộc $A$ mà không thuộc $B$; $C_{\mathbb R}A=\mathbb R\setminus A$.</li>
+<li>$n(A\cup B)=n(A)+n(B)-n(A\cap B)$ (bài toán biểu đồ Ven).</li></ul>
+<div class="tip">Với khoảng/đoạn: vẽ trục số, gạch bỏ phần không lấy. Đầu mút: "[" lấy, "(" không lấy. Khi lấy hiệu hoặc phần bù, đầu mút bị "đổi" ngoặc.</div>
+</section>
+
+<section class="card k-sec" id="k-bpt"><h2><span class="num">2</span>Bất phương trình & hệ BPT bậc nhất hai ẩn</h2>
+<ul><li>Dạng $ax+by<c$ ($>,\le,\ge$), $a,b$ không đồng thời bằng 0. Nghiệm là cặp $(x_0;y_0)$ thỏa mãn.</li>
+<li>Biểu diễn miền nghiệm: vẽ đường thẳng $ax+by=c$; thay một điểm (thường $O$) để chọn nửa mặt phẳng. Dấu $\le,\ge$ lấy cả bờ.</li>
+<li>Miền nghiệm của hệ là phần giao của các miền nghiệm.</li>
+<li>GTLN, GTNN của $F=ax+by$ trên miền đa giác đạt tại một trong các đỉnh.</li></ul>
+<div class="tip">Bài thực tế: gọi ẩn $x,y\ge0$, lập các ràng buộc, tìm tọa độ đỉnh (giải hệ 2 đường thẳng) rồi tính $F$ tại từng đỉnh.</div>
+</section>
+
+<section class="card k-sec" id="k-lg"><h2><span class="num">3</span>Giá trị lượng giác của góc từ 0° đến 180°</h2>
+<table class="struct"><tr><th>$\alpha$</th><td>$0^\circ$</td><td>$30^\circ$</td><td>$45^\circ$</td><td>$60^\circ$</td><td>$90^\circ$</td><td>$120^\circ$</td><td>$135^\circ$</td><td>$150^\circ$</td><td>$180^\circ$</td></tr>
+<tr><th>$\sin$</th><td>0</td><td>$\frac12$</td><td>$\frac{\sqrt2}2$</td><td>$\frac{\sqrt3}2$</td><td>1</td><td>$\frac{\sqrt3}2$</td><td>$\frac{\sqrt2}2$</td><td>$\frac12$</td><td>0</td></tr>
+<tr><th>$\cos$</th><td>1</td><td>$\frac{\sqrt3}2$</td><td>$\frac{\sqrt2}2$</td><td>$\frac12$</td><td>0</td><td>$-\frac12$</td><td>$-\frac{\sqrt2}2$</td><td>$-\frac{\sqrt3}2$</td><td>$-1$</td></tr>
+<tr><th>$\tan$</th><td>0</td><td>$\frac{\sqrt3}3$</td><td>1</td><td>$\sqrt3$</td><td>‖</td><td>$-\sqrt3$</td><td>$-1$</td><td>$-\frac{\sqrt3}3$</td><td>0</td></tr></table>
+<ul><li>$\sin\alpha\ge0$ với mọi $\alpha\in[0^\circ;180^\circ]$; góc tù có $\cos\alpha<0,\ \tan\alpha<0$.</li>
+<li>$\sin^2\alpha+\cos^2\alpha=1$; $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$; $1+\tan^2\alpha=\dfrac1{\cos^2\alpha}$.</li>
+<li>Góc bù: $\sin(180^\circ-\alpha)=\sin\alpha$; $\cos(180^\circ-\alpha)=-\cos\alpha$; $\tan(180^\circ-\alpha)=-\tan\alpha$.</li></ul>
+</section>
+
+<section class="card k-sec" id="k-htl"><h2><span class="num">4</span>Hệ thức lượng trong tam giác</h2>
+<ul><li><b>Định lí côsin:</b> $a^2=b^2+c^2-2bc\cos A$ ⇒ $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$.</li>
+<li><b>Định lí sin:</b> $\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$.</li>
+<li><b>Diện tích:</b> $S=\dfrac12ah_a=\dfrac12bc\sin A=\dfrac{abc}{4R}=pr=\sqrt{p(p-a)(p-b)(p-c)}$ với $p=\dfrac{a+b+c}{2}$.</li>
+<li>Tổng ba góc bằng $180^\circ$. Tam giác đều cạnh $a$: $R=\dfrac{a\sqrt3}{3}$, $S=\dfrac{a^2\sqrt3}{4}$.</li></ul>
+<div class="tip">Bài đo đạc thực tế: vẽ hình, xác định tam giác vuông (dùng $\tan$, $\cos$) hoặc tam giác thường (dùng định lí sin/côsin). Nhớ cộng chiều cao của mắt người quan sát nếu đề cho.</div>
+</section>
+
+<section class="card k-sec" id="k-vt"><h2><span class="num">5</span>Vectơ</h2>
+<ul><li>Hai vectơ bằng nhau: cùng hướng và cùng độ dài. Vectơ đối: ngược hướng, cùng độ dài.</li>
+<li>Quy tắc ba điểm: $${V('AB')}+${V('BC')}=${V('AC')}$; quy tắc trừ: $${V('OB')}-${V('OA')}=${V('AB')}$.</li>
+<li>Quy tắc hình bình hành $ABCD$: $${V('AB')}+${V('AD')}=${V('AC')}$.</li>
+<li>$I$ trung điểm $AB$: $${V('IA')}+${V('IB')}=\vec0$, $${V('MA')}+${V('MB')}=2${V('MI')}$.</li>
+<li>$G$ trọng tâm $\triangle ABC$: $${V('GA')}+${V('GB')}+${V('GC')}=\vec0$, $${V('MA')}+${V('MB')}+${V('MC')}=3${V('MG')}$.</li>
+<li>$k\vec a$ cùng hướng $\vec a$ nếu $k>0$, ngược hướng nếu $k<0$, độ dài $|k||\vec a|$. $A,B,C$ thẳng hàng ⇔ $${V('AB')}=k${V('AC')}$.</li></ul>
+<div class="tip">Phân tích $${V('AM')}$ theo $${V('AB')},${V('AC')}$: viết $${V('AM')}=${V('AB')}+${V('BM')}$, rồi tính $${V('BM')}$ theo $${V('BC')}=${V('AC')}-${V('AB')}$.</div>
+</section>
+
+<section class="card k-sec" id="k-td"><h2><span class="num">6</span>Tọa độ của vectơ</h2>
+<ul><li>$${V('AB')}=(x_B-x_A;\ y_B-y_A)$; $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.</li>
+<li>$\vec a\pm\vec b=(a_1\pm b_1;a_2\pm b_2)$; $k\vec a=(ka_1;ka_2)$; $|\vec a|=\sqrt{a_1^2+a_2^2}$.</li>
+<li>Trung điểm: $I\left(\dfrac{x_A+x_B}2;\dfrac{y_A+y_B}2\right)$; trọng tâm: $G\left(\dfrac{x_A+x_B+x_C}3;\dfrac{y_A+y_B+y_C}3\right)$.</li>
+<li>$\vec a$ cùng phương $\vec b$ ⇔ $a_1b_2-a_2b_1=0$.</li></ul>
+</section>
+
+<section class="card k-sec" id="k-tvh"><h2><span class="num">7</span>Tích vô hướng</h2>
+<ul><li>$\vec a\cdot\vec b=|\vec a||\vec b|\cos(\vec a,\vec b)=a_1b_1+a_2b_2$.</li>
+<li>$\cos(\vec a,\vec b)=\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}$; $\vec a\perp\vec b\Leftrightarrow\vec a\cdot\vec b=0$.</li>
+<li>$\vec a^2=|\vec a|^2$; $|\vec a+\vec b|^2=|\vec a|^2+|\vec b|^2+2\vec a\cdot\vec b$.</li>
+<li>Góc giữa hai vectơ: đưa về cùng điểm đầu. Ví dụ $(${V('AB')},${V('BC')})=180^\circ-\widehat{ABC}$.</li></ul>
+</section>
+
+<section class="card k-sec" id="k-tk"><h2><span class="num">8</span>Thống kê – các số đặc trưng</h2>
+<ul><li>Số gần đúng: làm tròn đến hàng phần trăm ⇒ giữ 2 chữ số thập phân (chữ số bỏ đi $\ge5$ thì tăng 1).</li>
+<li>Số trung bình $\bar x=\dfrac{\sum n_ix_i}{n}$; mốt là giá trị có tần số lớn nhất.</li>
+<li>Trung vị: sắp xếp tăng dần; $n$ lẻ lấy số chính giữa, $n$ chẵn lấy trung bình hai số giữa.</li>
+<li>$Q_2=M_e$; $Q_1$ là trung vị nửa dưới, $Q_3$ là trung vị nửa trên (không tính $M_e$ khi $n$ lẻ).</li>
+<li>Khoảng biến thiên $R=x_{\max}-x_{\min}$; khoảng tứ phân vị $\Delta_Q=Q_3-Q_1$.</li>
+<li>Giá trị bất thường: $x>Q_3+1{,}5\Delta_Q$ hoặc $x<Q_1-1{,}5\Delta_Q$.</li>
+<li>Phương sai $s^2=\dfrac1n\sum n_i(x_i-\bar x)^2=\overline{x^2}-\bar x^2$; độ lệch chuẩn $s=\sqrt{s^2}$.</li></ul>
+<div class="tip">Dùng máy tính (chế độ thống kê) để tính nhanh $\bar x$ và $s$ (chọn $\sigma x$, không phải $sx$), rồi bình phương để ra phương sai.</div>
+</section>`;
+
+/* ================= TRẠNG THÁI ================= */
+const DURATION = 90*60;
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let S = {}; // examId -> {ans:{I:[],II:[[]],III:[]}, end, submitted, result}
+EXAMS.forEach(ex=>{
+  S[ex.id] = store.get('ontap10_'+ex.id) || blank(ex);
+});
+function blank(ex){
+  return {ans:{I:Array(ex.I.length).fill(null), II:ex.II.map(()=>[null,null,null,null]), III:Array(ex.III.length).fill('')},
+          end:null, submitted:false, result:null};
+}
+function save(id){ store.set('ontap10_'+id, S[id]); }
+let history = store.get('ontap10_hist') || [];
+let INFO = store.get('ontap10_info') || {name:'',school:'',cls:''};
+
+let view = 'home', tick = null;
+const app = document.getElementById('app');
+const timerEl = document.getElementById('timer');
+
+function math(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+function exById(id){ return EXAMS.find(e=>e.id===id); }
+
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; go(b.dataset.v);
+});
+function go(v, anchor){
+  view=v;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  render();
+  if(anchor){
+    const t=document.getElementById(anchor);
+    if(t){ t.scrollIntoView({behavior:'smooth'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+  } else window.scrollTo(0,0);
+}
+
+/* ================= TRANG CHỦ ================= */
+function renderHome(){
+  const cards = EXAMS.map(ex=>{
+    const st=S[ex.id];
+    let status = '<span class="muted small">Chưa làm</span>';
+    if(st.submitted) status = `<span class="pill">Đã nộp · ${st.result.total.toFixed(2)} điểm</span>`;
+    else if(st.end) status = `<span class="pill" style="background:#fff4e0;color:#b26b00">Đang làm dở</span>`;
+    return `<div class="card exam-card"><h3>${ex.name}</h3><p class="muted small" style="margin:0 0 8px">${ex.level}</p>${status}
+      <div style="margin-top:12px"><button class="btn" onclick="go('${ex.id}')">${st.submitted?'Xem kết quả':(st.end?'Làm tiếp':'Bắt đầu làm')}</button></div></div>`;
+  }).join('');
+  const hist = history.length ? `<div class="card"><h3 style="margin-top:0">Lịch sử làm bài</h3><table class="history">${history.slice(-8).reverse().map(h=>`<tr><td>${esc(h.stu||'')}</td><td>${h.name}</td><td><b>${h.total.toFixed(2)}</b>/10</td><td class="muted">${h.time}</td></tr>`).join('')}</table></div>` : '';
+  app.innerHTML = `
+  <h1>Ôn tập cuối học kỳ 1 – Toán 10</h1>
+  <p class="muted">Dành cho học sinh lớp 10. Bám theo đề kiểm tra HK1 trường THPT Trần Phú – Hoàn Kiếm (Hà Nội) và cấu trúc định dạng mới của Bộ GD&ĐT.</p>
+  <div class="credit-banner">Web được xây dựng bởi <b>thầy Nguyễn Hữu Trung</b> – THPT Trần Phú · ĐT: <a href="tel:0964848989">0964 848 989</a></div>
+  <div class="card">
+   <h3 style="margin-top:0">Cấu trúc mỗi đề: 22 câu · 90 phút</h3>
+   <table class="struct">
+    <tr><th>Phần</th><th>Dạng câu hỏi</th><th>Số câu</th><th>Cách tính điểm</th></tr>
+    <tr><td>I</td><td>Trắc nghiệm nhiều phương án (chọn 1 trong 4)</td><td>12</td><td>0,25 điểm/câu · tối đa 3 điểm</td></tr>
+    <tr><td>II</td><td>Trắc nghiệm đúng/sai (mỗi câu 4 ý a, b, c, d)</td><td>4</td><td>Đúng 1 ý: 0,1 · 2 ý: 0,25 · 3 ý: 0,5 · 4 ý: 1 điểm · tối đa 4 điểm</td></tr>
+    <tr><td>III</td><td>Trắc nghiệm trả lời ngắn (điền số)</td><td>6</td><td>0,5 điểm/câu · tối đa 3 điểm</td></tr>
+   </table>
+   <p class="small muted" style="margin-bottom:0">Đồng hồ 90 phút bắt đầu khi bấm "Bắt đầu làm", hết giờ bài tự nộp. Bài làm được lưu trên trình duyệt này, tải lại trang vẫn làm tiếp được.</p>
+  </div>
+  <div class="grid3">${cards}</div>
+  <div class="card"><h3 style="margin-top:0">Gợi ý cách dùng</h3>
+   <ol style="margin:0;padding-left:20px"><li>Đọc <a href="#" onclick="go('learn');return false">Kiến thức cần nhớ</a> (khoảng 20 phút).</li>
+   <li>Làm Đề 1 → xem lỗi sai và các chủ đề được gợi ý ôn → quay lại phần kiến thức tương ứng.</li>
+   <li>Làm tiếp Đề 2, Đề 3 với độ khó tăng dần. Mục tiêu: từ 8 điểm trở lên ở Đề 3.</li></ol></div>
+  ${hist}`;
+  math(app);
+}
+
+/* ================= LÀM BÀI ================= */
+function renderExam(id){
+  const ex=exById(id), st=S[id];
+  if(!st.end && !st.submitted){
+    app.innerHTML = `<h1>${ex.name}</h1><p class="muted">${ex.level}</p>
+      <div class="card"><p>Đề gồm <b>12</b> câu Phần I, <b>4</b> câu Phần II và <b>6</b> câu Phần III. Thời gian <b>90 phút</b>.</p>
+      <p class="small muted">Phần III: nhập số, dùng dấu phẩy hoặc dấu chấm cho phần thập phân (ví dụ 2,67 hoặc -0.78).</p>
+      <div class="info-form">
+        <label>Họ và tên<input id="f-name" value="${esc(INFO.name)}" placeholder="Nguyễn Văn A"></label>
+        <label>Trường<input id="f-school" value="${esc(INFO.school||'THPT Trần Phú – Hoàn Kiếm')}"></label>
+        <label>Lớp<input id="f-class" value="${esc(INFO.cls)}" placeholder="10A1"></label>
+      </div>
+      <p id="f-err" class="small v-bad"></p>
+      <button class="btn" onclick="startExam('${id}')">Bắt đầu tính giờ</button></div>`;
+    stopTimer(); return;
+  }
+  const done = st.submitted, res = st.result;
+  let html = `<div class="exam-layout"><div>`;
+  html += `<h1>${ex.name} ${done?'<span class="pill">Đã chấm</span>':''}</h1>`;
+  if(st.info) html += `<div class="stu">Học sinh: <b>${esc(st.info.name)}</b> · Lớp: <b>${esc(st.info.cls)}</b> · Trường: <b>${esc(st.info.school)}</b></div>`;
+  if(done) html += resultPanel(ex,st);
+
+  if(done) html += `<div class="filter"><button class="btn ghost" onclick="filterQ('all')">Tất cả câu</button><button class="btn ghost" onclick="filterQ('wrong')">Chỉ câu sai / chưa trọn điểm</button></div>`;
+
+  html += `<div class="part-title">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn <small>(câu 1 – 12)</small></div>`;
+  ex.I.forEach((q,i)=>{
+    const my=st.ans.I[i];
+    let cls='', ver='';
+    if(done){ const ok=my===q.a; cls= ok?'r-ok':'r-bad'; }
+    html += `<div class="q ${cls}" id="q-I-${i}" data-ok="${done?(my===q.a):''}"><div class="qh">Câu ${i+1}. <span class="tag">${TAGS[q.t].n}</span></div><div>${q.q}</div><div class="opts">`;
+    q.o.forEach((o,j)=>{
+      let c='';
+      if(done){ if(j===q.a) c='right'; else if(j===my) c='wrong'; }
+      else if(my===j) c='sel';
+      html += `<button class="opt ${c}" ${done?'disabled':''} onclick="pickI('${id}',${i},${j})"><b>${'ABCD'[j]}.</b><span>${o}</span></button>`;
+    });
+    html += `</div>`;
+    if(done){
+      const ok=my===q.a;
+      html += `<div class="expl"><span class="verdict ${ok?'v-ok':'v-bad'}">${ok?'✓ Đúng':(my===null?'✗ Chưa trả lời':'✗ Sai — bạn chọn '+'ABCD'[my])} · Đáp án ${'ABCD'[q.a]}</span><br>${q.e}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="part-title">PHẦN II. Trắc nghiệm đúng sai <small>(câu 1 – 4, mỗi ý chọn Đúng hoặc Sai)</small></div>`;
+  ex.II.forEach((q,i)=>{
+    const my=st.ans.II[i];
+    let cls='', nOk=0;
+    if(done){ nOk=q.a.filter((v,k)=>my[k]===v).length; cls= nOk===4?'r-ok':(nOk===0?'r-bad':'r-half'); }
+    html += `<div class="q ${cls}" id="q-II-${i}" data-ok="${done?(nOk===4):''}"><div class="qh">Câu ${i+1}. <span class="tag">${TAGS[q.t].n}</span></div><div>${q.q}</div><table class="tf">`;
+    q.s.forEach((s,k)=>{
+      const btn=(val,label)=>{
+        let c='';
+        if(done){ if(my[k]===val) c = (val===q.a[k])?'right':'wrong'; else if(val===q.a[k]) c='should'; }
+        else if(my[k]===val) c='sel';
+        return `<button class="tfb ${c}" ${done?'disabled':''} onclick="pickII('${id}',${i},${k},${val})">${label}</button>`;
+      };
+      html += `<tr><td><b>${'abcd'[k]})</b> ${s}${done?`<div class="small ${my[k]===q.a[k]?'v-ok':'v-bad'}" style="margin-top:4px">${my[k]===q.a[k]?'✓':'✗'} ${q.e[k]}</div>`:''}</td><td class="ch">${btn(true,'Đúng')}${btn(false,'Sai')}</td></tr>`;
+    });
+    html += `</table>`;
+    if(done){
+      const pts=[0,0.1,0.25,0.5,1][nOk];
+      html += `<div class="expl"><span class="verdict ${nOk===4?'v-ok':(nOk===0?'v-bad':'v-half')}">Đúng ${nOk}/4 ý · được ${pts.toString().replace('.',',')} điểm</span> · Đáp án: ${q.a.map((v,k)=>'abcd'[k]+') '+(v?'Đ':'S')).join(', ')}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="part-title">PHẦN III. Trắc nghiệm trả lời ngắn <small>(câu 1 – 6, nhập số)</small></div>`;
+  ex.III.forEach((q,i)=>{
+    const my=st.ans.III[i];
+    let cls='', ok=false;
+    if(done){ ok=checkShort(my,q.a); cls= ok?'r-ok':'r-bad'; }
+    html += `<div class="q ${cls}" id="q-III-${i}" data-ok="${done?ok:''}"><div class="qh">Câu ${i+1}. <span class="tag">${TAGS[q.t].n}</span></div><div>${q.q}</div>
+      <div class="sa"><label>Đáp số:</label><input type="text" inputmode="decimal" value="${esc(my)}" ${done?'disabled':''} oninput="typeIII('${id}',${i},this.value)" placeholder="Nhập số…"></div>`;
+    if(done) html += `<div class="expl"><span class="verdict ${ok?'v-ok':'v-bad'}">${ok?'✓ Đúng':(String(my).trim()===''?'✗ Chưa trả lời':'✗ Sai — bạn ghi '+esc(my))} · Đáp số: ${fmt(q.a)}</span><br>${q.e}</div>`;
+    html += `</div>`;
+  });
+
+  if(!done) html += `<div style="margin:24px 0;text-align:center"><button class="btn red" onclick="submitExam('${id}')">Nộp bài</button></div>`;
+  else html += `<div class="noprint" style="margin:24px 0;text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="window.print()">In / lưu PDF kết quả</button><button class="btn ghost" onclick="resetExam('${id}')">Làm lại đề này</button></div>`;
+  html += `</div>`;
+
+  // side
+  html += `<aside class="side card" style="padding:14px">${navGrid(ex,st)}
+    ${done?`<div class="small muted">Xanh: đúng · Cam: đúng một phần · Đỏ: sai</div>`:`<div class="small muted" id="answered"></div><button class="btn red" style="width:100%;margin-top:10px" onclick="submitExam('${id}')">Nộp bài</button>`}
+  </aside></div>`;
+  app.innerHTML=html;
+  math(app);
+  if(!done){ startTimer(id); updateAnswered(id); } else stopTimer();
+}
+
+function navGrid(ex,st){
+  const done=st.submitted;
+  const sect=(part,n,label)=>{
+    let h=`<div class="small"><b>${label}</b></div><div class="navgrid">`;
+    for(let i=0;i<n;i++){
+      let c='';
+      if(part==='I'){ const v=st.ans.I[i]; if(done) c= v===ex.I[i].a?'ok':'bad'; else if(v!==null) c='done'; }
+      if(part==='II'){ const v=st.ans.II[i]; const f=v.filter(x=>x!==null).length;
+        if(done){ const k=ex.II[i].a.filter((a,j)=>v[j]===a).length; c= k===4?'ok':(k===0?'bad':'half'); }
+        else c= f===4?'done':(f>0?'part':''); }
+      if(part==='III'){ const v=st.ans.III[i]; if(done) c= checkShort(v,ex.III[i].a)?'ok':'bad'; else if(String(v).trim()!=='') c='done'; }
+      h+=`<button id="nav-${part}-${i}" class="${c}" onclick="jump('q-${part}-${i}')">${i+1}</button>`;
+    }
+    return h+'</div>';
+  };
+  return sect('I',ex.I.length,'Phần I')+sect('II',ex.II.length,'Phần II')+sect('III',ex.III.length,'Phần III');
+}
+function jump(id){ const el=document.getElementById(id); if(el){ el.classList.remove('hidden'); el.scrollIntoView({behavior:'smooth'}); } }
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function fmt(x){ return String(x).replace('.',','); }
+
+function pickI(id,i,j){ const st=S[id]; if(st.submitted) return; st.ans.I[i]= st.ans.I[i]===j?null:j; save(id);
+  const box=document.getElementById('q-I-'+i);
+  box.querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('sel',st.ans.I[i]===k));
+  refreshNav(id); }
+function pickII(id,i,k,val){ const st=S[id]; if(st.submitted) return; st.ans.II[i][k]= st.ans.II[i][k]===val?null:val; save(id);
+  const rows=document.getElementById('q-II-'+i).querySelectorAll('tr');
+  const bs=rows[k].querySelectorAll('.tfb'); bs[0].classList.toggle('sel',st.ans.II[i][k]===true); bs[1].classList.toggle('sel',st.ans.II[i][k]===false);
+  refreshNav(id); }
+function typeIII(id,i,v){ const st=S[id]; if(st.submitted) return; st.ans.III[i]=v; save(id); refreshNav(id); }
+function refreshNav(id){
+  const ex=exById(id), st=S[id];
+  const side=document.querySelector('.side');
+  if(side){ const tmp=document.createElement('div'); tmp.innerHTML=navGrid(ex,st);
+    side.querySelectorAll('.navgrid button').forEach((b,ix)=>{ b.className = tmp.querySelectorAll('.navgrid button')[ix].className; }); }
+  updateAnswered(id);
+}
+function countAnswered(ex,st){
+  let a=st.ans.I.filter(x=>x!==null).length;
+  a+=st.ans.II.filter(v=>v.every(x=>x!==null)).length;
+  a+=st.ans.III.filter(x=>String(x).trim()!=='').length;
+  return a;
+}
+function updateAnswered(id){
+  const el=document.getElementById('answered'); if(!el) return;
+  el.textContent=`Đã trả lời đủ ${countAnswered(exById(id),S[id])}/22 câu`;
+}
+
+function parseNum(s){
+  s=String(s??'').trim().replace(/\s/g,'').replace('−','-').replace(',','.');
+  if(s==='' || !/^[-+]?\d*\.?\d+$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function checkShort(v,a){
+  const x=parseNum(v); if(isNaN(x)) return false;
+  const tol = Number.isInteger(a)?1e-9:0.0051;
+  return Math.abs(x-a)<=tol;
+}
+
+/* ================= ĐỒNG HỒ ================= */
+function startExam(id){
+  const n=document.getElementById('f-name').value.trim(), sc=document.getElementById('f-school').value.trim(), c=document.getElementById('f-class').value.trim();
+  if(!n||!sc||!c){ document.getElementById('f-err').textContent='Vui lòng nhập đủ họ tên, trường và lớp.'; return; }
+  INFO={name:n,school:sc,cls:c}; store.set('ontap10_info',INFO);
+  S[id].info={...INFO}; S[id].end=Date.now()+DURATION*1000; save(id); renderExam(id);
+}
+function startTimer(id){
+  stopTimer(); timerEl.style.display='block';
+  const upd=()=>{
+    const left=Math.max(0,Math.round((S[id].end-Date.now())/1000));
+    const m=Math.floor(left/60), s=left%60;
+    timerEl.textContent=`⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    timerEl.classList.toggle('low',left<=300);
+    if(left<=0){ stopTimer(); finish(id,true); }
+  };
+  upd(); tick=setInterval(upd,1000);
+}
+function stopTimer(){ if(tick) clearInterval(tick); tick=null; timerEl.style.display='none'; }
+
+function submitExam(id){
+  const ex=exById(id), n=countAnswered(ex,S[id]);
+  const msg = n<22 ? `Bạn mới trả lời đủ ${n}/22 câu. Vẫn nộp bài?` : 'Nộp bài và xem kết quả?';
+  if(confirm(msg)) finish(id,false);
+}
+function finish(id,auto){
+  const ex=exById(id), st=S[id];
+  st.submitted=true; st.result=grade(ex,st); save(id);
+  history.push({stu:st.info?st.info.name+' – '+st.info.cls:'',name:ex.name,total:st.result.total,time:new Date().toLocaleString('vi-VN')}); store.set('ontap10_hist',history);
+  if(auto) alert('Hết giờ! Bài đã được nộp tự động.');
+  if(view===id) { renderExam(id); window.scrollTo(0,0); }
+}
+function resetExam(id){
+  if(!confirm('Xóa bài làm hiện tại và làm lại từ đầu?')) return;
+  S[id]=blank(exById(id)); save(id); renderExam(id); window.scrollTo(0,0);
+}
+
+/* ================= CHẤM ĐIỂM ================= */
+function grade(ex,st){
+  let p1=0,p2=0,p3=0; const tag={};
+  const add=(t,ok,w)=>{ tag[t]=tag[t]||{ok:0,all:0}; tag[t].all+=w; tag[t].ok+=ok; };
+  ex.I.forEach((q,i)=>{ const ok=st.ans.I[i]===q.a; if(ok) p1+=0.25; add(q.t,ok?1:0,1); });
+  ex.II.forEach((q,i)=>{ const k=q.a.filter((a,j)=>st.ans.II[i][j]===a).length; p2+=[0,0.1,0.25,0.5,1][k]; add(q.t,k/4*2,2); });
+  ex.III.forEach((q,i)=>{ const ok=checkShort(st.ans.III[i],q.a); if(ok) p3+=0.5; add(q.t,ok?1.5:0,1.5); });
+  const r=x=>Math.round(x*100)/100;
+  return {p1:r(p1),p2:r(p2),p3:r(p3),total:r(p1+p2+p3),tag};
+}
+
+function resultPanel(ex,st){
+  const res=st.result, tot=res.total;
+  const col = tot>=8?'var(--ok)':(tot>=5?'var(--warn)':'var(--bad)');
+  const comment = tot>=9?'Xuất sắc! Bạn đã nắm rất chắc kiến thức học kỳ 1.'
+    : tot>=8?'Tốt! Chỉ cần rà lại vài lỗi nhỏ là có thể đạt điểm tối đa.'
+    : tot>=6.5?'Khá. Hãy tập trung vào các chủ đề được đánh dấu bên dưới.'
+    : tot>=5?'Trung bình. Nên đọc lại phần kiến thức của các chủ đề yếu rồi làm lại đề.'
+    : 'Cần củng cố nhiều. Hãy đọc kỹ phần Kiến thức cần nhớ trước khi làm đề tiếp theo.';
+  const tags=Object.entries(res.tag).map(([t,v])=>({t,pct:v.all?v.ok/v.all:1})).sort((a,b)=>a.pct-b.pct);
+  const bars=tags.map(x=>{
+    const c = x.pct>=0.8?'var(--ok)':(x.pct>=0.5?'var(--warn)':'var(--bad)');
+    return `<div class="bar"><span>${TAGS[x.t].n}</span><div class="track"><i style="width:${Math.round(x.pct*100)}%;background:${c}"></i></div><b style="text-align:right">${Math.round(x.pct*100)}%</b></div>`;
+  }).join('');
+  const weak=tags.filter(x=>x.pct<0.8);
+  const sugg = weak.length ? weak.map(x=>`<div class="sugg ${x.pct>=0.5?'mid':''}"><b>${TAGS[x.t].n}</b> (${Math.round(x.pct*100)}%) — ${TAGS[x.t].tip} <a onclick="go('learn','${TAGS[x.t].k}')">→ Ôn lại phần này</a></div>`).join('')
+    : `<div class="sugg" style="border-color:var(--ok);background:var(--ok-soft)">Bạn làm tốt tất cả các chủ đề. Hãy thử đề tiếp theo hoặc làm lại để rút ngắn thời gian.</div>`;
+  const used = st.end ? Math.min(DURATION, DURATION - Math.max(0,Math.round((st.end-Date.now())/1000))) : null;
+  return `<div class="card">
+    <div class="score-hero"><div class="score-big" style="color:${col}">${tot.toFixed(2).replace('.',',')}<small>/10</small></div>
+     <div><div>Phần I: <b>${fmt(res.p1)}</b>/3 · Phần II: <b>${fmt(res.p2)}</b>/4 · Phần III: <b>${fmt(res.p3)}</b>/3</div>
+     <div class="muted" style="margin-top:4px">${comment}</div></div></div>
+    <h3>Mức độ nắm vững theo chủ đề</h3><div class="bars">${bars}</div>
+    <h3>Gợi ý ôn tập</h3>${sugg}
+  </div>`;
+}
+function filterQ(mode){
+  document.querySelectorAll('.q').forEach(q=>{
+    q.classList.toggle('hidden', mode==='wrong' && q.dataset.ok==='true');
+  });
+}
+
+/* ================= RENDER ================= */
+function render(){
+  if(view==='home'){ stopTimer(); renderHome(); }
+  else if(view==='learn'){ stopTimer(); app.innerHTML=KNOW; math(app); }
+  else renderExam(view);
+}
+window.addEventListener('load',()=>render());
+</script>
+</body>
+</html>
